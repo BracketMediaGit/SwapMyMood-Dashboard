@@ -311,9 +311,9 @@ export default {
     handleDownload () {
       this.downloadLoading = true
       import('@/vendor/Export2Excel').then(excel => {
-        // Same order as the table; "Are you Satisfied?" was dropped (duplicate of "Satisfied?")
-        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Problem', 'Satisfied?', 'Emotional Cycle', 'Plan', "Yes, I'm Satisfied", 'Notes']
-        const filterVal = ['date', 'time', 'firstName', 'lastName', 'session', 'problem', 'satisfied', 'emotionCycle', 'alternatives', 'satisfaction', 'notes']
+        // Column order requested by the client; "Are you Satisfied?" was dropped (duplicate of "Satisfied?")
+        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Problem', 'Plan', 'Satisfied?', "Yes, I'm Satisfied", 'Emotional Cycle', 'Notes']
+        const filterVal = ['date', 'time', 'firstName', 'lastName', 'session', 'problem', 'alternatives', 'satisfied', 'satisfaction', 'emotionCycle', 'notes']
         const data = this.formatJson(filterVal)
         excel.export_json_to_excel({
           header: tHeader,

@@ -19,7 +19,7 @@
             {{ validationResult.inviterName }}
           </strong>
           <span v-else>a user</span>
-          to follow his experience using SwapMyMood.
+          to follow their experience using SwapMyMood.
         </p>
         <p class="invitation-text">
           This app helps people solve problems and regulate emotions.

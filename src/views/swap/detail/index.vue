@@ -104,7 +104,7 @@ export default {
       this.downloadLoading = true
       import('@/vendor/Export2Excel').then(excel => {
         // Same columns as the List SWAPS export
-        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Problem', 'Satisfied?', 'Emotional Cycle', 'Plan', "Yes, I'm Satisfied", 'Notes']
+        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Problem', 'Plan', 'Satisfied?', "Yes, I'm Satisfied", 'Emotional Cycle', 'Notes']
         excel.export_json_to_excel({
           header: tHeader,
           data: [[
@@ -114,10 +114,10 @@ export default {
             this.swap.secret ? 'Private' : this.swap.lastName,
             parseSession(this.swap.session),
             this.swap.problem ? this.swap.problem.name : '',
-            this.satisfied ? this.satisfactionLevel : '',
-            this.swap.emotionCycle ? 'Yes' : 'No',
             this.swap.alternatives ? this.swap.alternatives.map(a => a.name).join(', ') : '',
+            this.satisfied ? this.satisfactionLevel : '',
             this.satisfaction.map(s => s.name).join(', '),
+            this.swap.emotionCycle ? 'Yes' : 'No',
             this.swap.notes ? this.swap.notes.map(n => n.name).join(', ') : ''
           ]],
           filename: 'SWAP Detail',

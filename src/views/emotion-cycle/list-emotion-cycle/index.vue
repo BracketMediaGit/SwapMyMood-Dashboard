@@ -278,8 +278,8 @@ export default {
     handleDownload () {
       this.downloadLoading = true
       import('@/vendor/Export2Excel').then(excel => {
-        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Triggers', 'SWAPS', 'Emotions', 'Sensations', 'Thoughts', 'Behaviors']
-        const filterVal = ['date', 'time', 'firstName', 'lastName', 'session', 'trigger', 'swap', 'emotion', 'sensations', 'thought', 'behavior']
+        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Triggers', 'Sensations', 'Emotions', 'Thoughts', 'Behaviors', 'SWAPS']
+        const filterVal = ['date', 'time', 'firstName', 'lastName', 'session', 'trigger', 'sensations', 'emotion', 'thought', 'behavior', 'swap']
         const data = this.formatJson(filterVal)
         excel.export_json_to_excel({
           header: tHeader,

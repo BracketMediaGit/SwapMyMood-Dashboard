@@ -114,7 +114,7 @@ export default {
     handleDownload () {
       this.downloadLoading = true
       import('@/vendor/Export2Excel').then(excel => {
-        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session', 'Triggers', 'Emotions', 'Sensations', 'Thoughts', 'Behaviors']
+        const tHeader = ['Date', 'Time', 'First Name', 'Last Name', 'Session Length', 'Triggers', 'Sensations', 'Emotions', 'Thoughts', 'Behaviors']
         const fmt = arr => arr && arr.length ? arr.map(v => v.name).join(', ') : ''
         excel.export_json_to_excel({
           header: tHeader,
@@ -125,8 +125,8 @@ export default {
             this.emotionCycle.secret ? 'Private' : this.emotionCycle.lastName,
             parseSession(this.emotionCycle.session),
             fmt(this.emotionCycle.triggers),
-            fmt(this.emotionCycle.emotions),
             this.formatSensations(this.emotionCycle.sensations),
+            fmt(this.emotionCycle.emotions),
             fmt(this.emotionCycle.thoughts),
             fmt(this.emotionCycle.behaviors)
           ]],
