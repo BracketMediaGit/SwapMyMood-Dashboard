@@ -2,6 +2,7 @@
   <div class="dndList">
     <div :style="{width:width2}" class="dndList-list">
       <h3>{{ list2Title }}</h3>
+      <p v-if="list2Hint" class="dndList-hint">{{ list2Hint }}</p>
       <draggable :list="list2" group="article" class="dragArea">
         <div v-for="element in list2" :key="element.id" class="list-complete-item">
           <div class="list-complete-item-handle2" @click="pushEle(element)">
@@ -15,6 +16,7 @@
     </div>
     <div :style="{width:width1}" class="dndList-list">
       <h3>{{ list1Title }}</h3>
+      <p v-if="list1Hint" class="dndList-hint">{{ list1Hint }}</p>
       <draggable :set-data="setData" :list="list1" group="article" class="dragArea">
         <div v-for="element in list1" :key="element.id" class="list-complete-item">
           <div class="list-complete-item-handle">
@@ -52,6 +54,8 @@ export default {
       type: String,
       default: 'list1'
     },
+    list1Hint: { type: String, default: '' },
+    list2Hint: { type: String, default: '' },
     list2Title: {
       type: String,
       default: 'list2'
@@ -124,6 +128,11 @@ export default {
     padding-bottom: 30px;
     &:first-of-type {
       margin-right: 2%;
+    }
+    .dndList-hint {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #606266;
     }
     .dragArea {
       margin-top: 15px;
