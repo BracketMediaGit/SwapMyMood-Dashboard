@@ -35,16 +35,32 @@ const mutations = {
 
 const actions = {
   login ({ commit }, userInfo) {
-    const { email, password } = userInfo
+    const { email, password, invitationId } = userInfo
+    const hasDashboardAccess = token => {
+      const jwtPayload = JSON.parse(atob(token.split('.')[1]))
+      const roles = jwtPayload.roles || (jwtPayload.role ? [jwtPayload.role.name] : [])
+      return roles.includes('root') || roles.includes('linkedAccount')
+    }
     return new Promise((resolve, reject) => {
-      authService.authenticate(email, password).then(response => {
-        const { data } = response
+      authService.authenticate(email, password).then(async response => {
+        let { data } = response
 
-        const jwtPayload = JSON.parse(atob(data.token.split('.')[1]))
-        const roles = jwtPayload.roles || (jwtPayload.role ? [jwtPayload.role.name] : [])
-        const hasAccess = roles.includes('root') || roles.includes('linkedAccount')
+        // An app user accepting an invitation doesn't have the linkedAccount role yet: accepting adds it,
+        // then we log in again so the new token carries the role.
+        if (!hasDashboardAccess(data.token) && invitationId) {
+          const linkedAccountsService = require('@/services/linkedAccounts').default
+          setToken(data.token)
+          try {
+            await linkedAccountsService.acceptInvitation(invitationId)
+          } catch (err) {
+            removeToken()
+            return reject(err || { detail: 'Error accepting invitation' })
+          }
+          data = (await authService.authenticate(email, password)).data
+          userInfo.invitationAccepted = true
+        }
 
-        if (!hasAccess) {
+        if (!hasDashboardAccess(data.token)) {
           reject({ detail: 'This account does not have access to the dashboard. Please log in from the mobile app.' })
           return
         }

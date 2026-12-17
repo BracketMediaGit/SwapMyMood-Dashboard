@@ -1,6 +1,6 @@
 import trae from 'trae'
 import { Message } from 'element-ui'
-import { getToken } from '@/utils/auth'
+import { getToken, removeToken } from '@/utils/auth'
 import { capitalizeName } from '@/utils'
 import configService from './config'
 
@@ -56,6 +56,14 @@ const rejectMiddleware = function (err) {
   }
 
   if (err.status === 401) {
+    // Expired or invalid session (not a wrong password on /auth): drop it and go to the login
+    // once, instead of showing one "UnauthorizedError" toast per request.
+    // ponytail: full page reload resets the store too; switch to router + resetToken if that ever matters
+    if (getToken() && !(err.config && err.config.url && err.config.url.includes('/auth'))) {
+      removeToken()
+      window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname)
+      return Promise.reject(err)
+    }
     message = err.data.detail || 'Authentication required'
   }
 

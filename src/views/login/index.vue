@@ -147,14 +147,16 @@ export default {
     },
     handleLogin () {
       this.loading = true
-      this.$store.dispatch('user/login', this.loginForm)
+      const invitationId = this.$route.query.invitationId
+      const loginInfo = { ...this.loginForm, invitationId }
+      this.$store.dispatch('user/login', loginInfo)
         .then(() => {
-          // todo any user could accept someone else's invitation if they guess the invitationId and send it in the query string of the login request
-          // If coming from invitation, accept it after successful login
-          const invitationId = this.$route.query.invitationId
+          // The API only lets the invitation's own recipient (by email) accept it.
+          // If coming from invitation, accept it after successful login (the store already did it for app users)
           if (invitationId) {
             const linkedAccountsService = require('@/services/linkedAccounts').default
-            return linkedAccountsService.acceptInvitation(invitationId)
+            const accept = loginInfo.invitationAccepted ? Promise.resolve() : linkedAccountsService.acceptInvitation(invitationId)
+            return accept
               .then(() => {
                 this.$message.success('Invitation accepted successfully!')
                 this.$router.push({ path: '/user/index' })
