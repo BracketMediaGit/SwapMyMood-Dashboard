@@ -52,22 +52,18 @@ export default {
         const label = raw.charAt(0).toUpperCase() + raw.slice(1)
         months.push({ label, from, to })
       }
-      Promise.all(
-        months.map(m =>
-          Promise.all([
-            statisticsService.getStatisticsByDate({ fromDate: m.from, toDate: m.to }),
-            linkedAccountsService.getLinkingMetrics({ fromDate: m.from, toDate: m.to })
-          ]).then(([stats, linking]) => ({
-            month: m.label,
-            users: stats.usersCount || 0,
-            linkedAccounts: linking.totalLinkedAccountsCount || 0,
-            swaps: stats.swapsCount || 0,
-            emotionCycles: stats.emotionCyclesCount || 0
-          }))
-        )
-      ).then(data => {
-        this['statistics/SET_MONTHLY_STATS'](data)
-      }).catch(() => {})
+      statisticsService.getMonthlyStatistics(months)
+        .then(stats => months.map((m, i) => ({
+          month: m.label,
+          users: stats[i].usersCount || 0,
+          linkedAccounts: stats[i].totalLinkedAccountsCount || 0,
+          swaps: stats[i].swapsCount || 0,
+          emotionCycles: stats[i].emotionCyclesCount || 0
+        })))
+        .then(data => {
+          this['statistics/SET_MONTHLY_STATS'](data)
+        })
+        .catch(() => {})
     },
     getStatistics () {
       this.$loading()

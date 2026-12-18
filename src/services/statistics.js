@@ -38,4 +38,15 @@ statisticsService.getStatisticsByDate = (params = {}) => {
     .catch(err => { throw err.data })
 }
 
+// All chart months in one request: ranges = [{ from, to }, ...]
+statisticsService.getMonthlyStatistics = (ranges) => {
+  if (!isRootUser()) {
+    return Promise.reject({ detail: 'Only root users can access statistics' })
+  }
+
+  return api.get('/statistics/monthly', { params: { ranges: ranges.map(r => `${r.from}:${r.to}`).join(',') }})
+    .then(res => res.data)
+    .catch(err => { throw err.data })
+}
+
 export default statisticsService
