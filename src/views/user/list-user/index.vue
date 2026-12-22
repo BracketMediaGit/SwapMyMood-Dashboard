@@ -85,6 +85,7 @@
           <el-table-column label="Email" min-width="200px">
             <template slot-scope="{row}">
               <span>{{ row.secret ? '—' : row.email }}</span>
+              <el-tag v-if="row.deletionRequestedAt" type="danger" size="mini" style="margin-left:6px;">Deletion requested</el-tag>
             </template>
           </el-table-column>
           <el-table-column v-if="isRoot" label="Role" width="140px" align="center">

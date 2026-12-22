@@ -30,6 +30,9 @@
         <el-tag v-if="!isLinkedAccount && hasActiveLinks" type="success" size="small" style="margin-left:10px;vertical-align:middle;">
           Linked
         </el-tag>
+        <el-tag v-if="deletionRequestedAt" type="danger" size="small" style="margin-left:10px;vertical-align:middle;">
+          Deletion requested on {{ new Date(deletionRequestedAt).toLocaleDateString() }}
+        </el-tag>
       </div>
       <div v-if="displayEmail" class="user-header__email">{{ displayEmail }}</div>
     </div>
@@ -132,6 +135,7 @@ export default {
       email: '',
       secret: false,
       hasActiveLinks: false,
+      deletionRequestedAt: null,
       activeFilter: false,
       activePagination: false,
       tableKey: 0,
@@ -214,6 +218,7 @@ export default {
           this.email = res.email || ''
           this.secret = res.secret
           this.hasActiveLinks = res.hasActiveLinks || false
+          this.deletionRequestedAt = res.deletionRequestedAt || null
           this.swaps = res.swaps
           this.emotionCycles = res.emotionCycles
           this.$store.dispatch('detail/setData', { swaps: res.swaps, emotionCycles: res.emotionCycles })
